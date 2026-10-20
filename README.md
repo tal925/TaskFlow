@@ -1,27 +1,28 @@
 # TaskFlow
 
-A full-stack task management app with a Kanban-style board. The front end is built with React, Redux Toolkit and React Hook Form; the back end is built with Node.js, Express and MongoDB.
+A full-stack project and task management app. The front end is built with React, Redux Toolkit and React Hook Form; the back end is built with Node.js, Express and MongoDB.
 
 ## Features
 
-- Kanban-style board for managing tasks
-- Create, read, update and delete tasks (CRUD REST API)
-- Authentication and authorization with protected access to application resources
-- Task forms with structured form handling (React Hook Form)
+- Login with a predefined user (no registration)
+- Create projects with a name and description, view the project list and open a project to see its details
+- Create tasks inside a project and give each task a status
+- Move tasks between four statuses using color-coded buttons
+- Delete tasks
 
 ## Tech Stack
 
 | Layer | Technologies |
 |-------|--------------|
-| Front end | React, Redux Toolkit, React Hook Form |
-| Back end | Node.js, Express |
+| Front end | React, Redux Toolkit, React Hook Form, Vite, JavaScript |
+| Back end | Node.js, Express, JavaScript |
 | Database | MongoDB |
 
 ## Project Structure
 
 ```
 TaskFlow/
-├── client/   # React front end
+├── client/   # React front end (Vite)
 └── server/   # Express REST API
 ```
 
@@ -30,36 +31,26 @@ TaskFlow/
 ### Prerequisites
 
 - Node.js
-- A running MongoDB instance (local or hosted)
+- MongoDB running locally on `127.0.0.1:27017` (the connection is defined in `server/index.js`)
 
-### Server
+### Run the server
 
 ```bash
 cd server
 npm install
-npm start
+node index.js
 ```
 
-Create a `.env` file in `server/` with your own values:
+The server listens on `http://localhost:5000`.
 
-```
-MONGO_URI=<your MongoDB connection string>
-JWT_SECRET=<your secret>
-PORT=<port>
-```
+### Run the client
 
-### Client
+In a second terminal:
 
 ```bash
 cd client
 npm install
-npm start
+npm run dev
 ```
 
-## What I Practiced
-
-- Building a REST API with Express and connecting it to MongoDB
-- Protecting routes with authentication and authorization
-- Managing front-end state with Redux Toolkit
-- Handling forms with React Hook Form
-- Connecting a React client to a separate back-end service
+The client sends requests to the API at `http://localhost:5000/api/projects`.
